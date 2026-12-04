@@ -1,0 +1,21 @@
+# Salida de compilación
+build/
+target/
+out/
+*.class
+
+# SDK local de JavaFX (si se usa run.ps1 con .\javafx-sdk)
+javafx-sdk*/
+javafx/
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+.settings/
+.classpath
+.project
+
+# Sistema
+Thumbs.db
+.DS_Store

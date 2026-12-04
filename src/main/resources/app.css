@@ -1,0 +1,641 @@
+/* ============================================================================
+   Tema oscuro de la demo Trie + Huffman.
+   ========================================================================== */
+
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 12.5px;
+    -fx-background-color: linear-gradient(to bottom right, #070d18, #0a1424 55%, #070f1b);
+}
+
+.label {
+    -fx-text-fill: #e6edf7;
+}
+
+/* --------------------------------------------------------------- cabecera */
+
+.cabecera {
+    -fx-background-color: linear-gradient(to right,
+        rgba(56, 217, 245, 0.09), rgba(10, 20, 36, 0.0) 45%, rgba(251, 191, 36, 0.08));
+    -fx-border-color: transparent transparent #1b2940 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.titulo-trie {
+    -fx-font-size: 27px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #38d9f5;
+}
+
+.titulo-huffman {
+    -fx-font-size: 27px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #fbbf24;
+}
+
+.titulo-mas {
+    -fx-font-size: 24px;
+    -fx-text-fill: #4a5f7d;
+}
+
+.subtitulo {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: #8da2bf;
+}
+
+.chip {
+    -fx-background-color: #0f1a2b;
+    -fx-border-color: #1e2d47;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 6 12 6 12;
+}
+
+.chip-valor {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #e6edf7;
+}
+
+.chip-valor-ambar {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #fbbf24;
+}
+
+.chip-etiqueta {
+    -fx-font-size: 9.5px;
+    -fx-text-fill: #8da2bf;
+}
+
+/* ------------------------------------------------------------------ tabs */
+
+.pestanas {
+    -fx-tab-min-height: 32;
+}
+
+.pestanas > .tab-header-area {
+    -fx-padding: 8 14 0 14;
+}
+
+.pestanas > .tab-header-area > .tab-header-background {
+    -fx-background-color: transparent;
+}
+
+.pestanas > .tab-header-area > .headers-region > .tab {
+    -fx-background-color: transparent;
+    -fx-background-radius: 9 9 0 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 2 0 0 0;
+    -fx-padding: 7 18 7 18;
+}
+
+.pestanas > .tab-header-area > .headers-region > .tab .tab-label {
+    -fx-text-fill: #8da2bf;
+    -fx-font-size: 12.5px;
+}
+
+.pestanas > .tab-header-area > .headers-region > .tab:hover .tab-label {
+    -fx-text-fill: #cfe0f5;
+}
+
+.pestanas > .tab-header-area > .headers-region > .tab:selected {
+    -fx-background-color: #0f1a2b;
+    -fx-border-color: #38d9f5 transparent transparent transparent;
+}
+
+.pestanas > .tab-header-area > .headers-region > .tab:selected .tab-label {
+    -fx-text-fill: #e6edf7;
+    -fx-font-weight: bold;
+}
+
+.pestanas > .tab-header-area > .headers-region > .tab:selected .focus-indicator {
+    -fx-border-color: transparent;
+}
+
+.pestanas > .tab-content-area {
+    -fx-background-color: transparent;
+}
+
+/* ----------------------------------------------------------------- cards */
+
+.card {
+    -fx-background-color: #0f1a2b;
+    -fx-background-radius: 14;
+    -fx-border-color: #1d2b44;
+    -fx-border-width: 1;
+    -fx-border-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.28), 14, 0, 0, 4);
+}
+
+.h2 {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #e6edf7;
+}
+
+.subtitulo-card {
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #e6edf7;
+}
+
+.muted {
+    -fx-font-size: 11.5px;
+    -fx-text-fill: #8da2bf;
+}
+
+.info-linea {
+    -fx-font-size: 11px;
+    -fx-text-fill: #7f95b3;
+    -fx-font-family: "Consolas";
+}
+
+.pill {
+    -fx-background-color: #16233a;
+    -fx-background-radius: 999;
+    -fx-padding: 3 10 3 10;
+    -fx-text-fill: #9fb3ce;
+    -fx-font-size: 10.5px;
+}
+
+.etiqueta-campo {
+    -fx-font-size: 10.5px;
+    -fx-text-fill: #8da2bf;
+}
+
+.mono-pequeno {
+    -fx-font-family: "Consolas";
+    -fx-font-size: 10.5px;
+    -fx-text-fill: #8da2bf;
+}
+
+/* --------------------------------------------------------------- botones */
+
+.button {
+    -fx-background-radius: 9;
+    -fx-border-radius: 9;
+    -fx-cursor: hand;
+    -fx-font-size: 12px;
+    -fx-padding: 7 14 7 14;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.btn-primario {
+    -fx-background-color: linear-gradient(to bottom, #55e8fd, #23c4e5);
+    -fx-text-fill: #06202b;
+    -fx-font-weight: bold;
+}
+
+.btn-primario:hover {
+    -fx-background-color: linear-gradient(to bottom, #86f0ff, #38d9f5);
+}
+
+.btn-primario:pressed {
+    -fx-background-color: #16a6c4;
+}
+
+.btn-secundario {
+    -fx-background-color: #142238;
+    -fx-border-color: #24344f;
+    -fx-text-fill: #cfe0f5;
+}
+
+.btn-secundario:hover {
+    -fx-background-color: #1a2c47;
+    -fx-border-color: #2f4a6d;
+}
+
+.btn-peligro {
+    -fx-background-color: transparent;
+    -fx-border-color: #4a2231;
+    -fx-text-fill: #fb7185;
+}
+
+.btn-peligro:hover {
+    -fx-background-color: #2a121c;
+}
+
+.button:disabled {
+    -fx-opacity: 0.4;
+}
+
+.chip-palabra {
+    -fx-background-color: #12263c;
+    -fx-border-color: #24405f;
+    -fx-border-width: 1;
+    -fx-text-fill: #cfe9ff;
+    -fx-font-family: "Consolas";
+    -fx-font-size: 12.5px;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 5 12 5 12;
+}
+
+.chip-palabra:hover {
+    -fx-background-color: #183352;
+    -fx-border-color: #38d9f5;
+}
+
+/* --------------------------------------------------------------- campos */
+
+.text-field {
+    -fx-background-color: #0a1423;
+    -fx-text-fill: #e6edf7;
+    -fx-prompt-text-fill: #5f7491;
+    -fx-border-color: #22314a;
+    -fx-border-width: 1;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-padding: 7 11 7 11;
+    -fx-highlight-fill: #1d4e6b;
+    -fx-highlight-text-fill: #e6edf7;
+}
+
+.text-field.field,
+.text-field.campo-grande {
+    -fx-background-color: #0a1423;
+}
+
+.campo-grande {
+    -fx-font-size: 16px;
+    -fx-padding: 9 13 9 13;
+}
+
+.text-field:focused {
+    -fx-border-color: #38d9f5;
+    -fx-effect: dropshadow(gaussian, rgba(56, 217, 245, 0.22), 8, 0, 0, 0);
+}
+
+.text-area {
+    -fx-background-color: #0a1423;
+    -fx-border-color: #22314a;
+    -fx-border-width: 1;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+    -fx-text-fill: #e6edf7;
+    -fx-prompt-text-fill: #5f7491;
+    -fx-highlight-fill: #1d4e6b;
+    -fx-highlight-text-fill: #e6edf7;
+}
+
+.text-area .content {
+    -fx-background-color: #0a1423;
+    -fx-background-radius: 8;
+}
+
+.text-area .scroll-pane,
+.text-area .scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+.text-area:focused {
+    -fx-border-color: #38d9f5;
+}
+
+.area-mono {
+    -fx-font-family: "Consolas";
+    -fx-font-size: 11.5px;
+    -fx-text-fill: #7dd3fc;
+}
+
+.area-mono .content {
+    -fx-background-color: #081120;
+}
+
+.spinner {
+    -fx-background-color: #0a1423;
+    -fx-border-color: #22314a;
+    -fx-border-width: 1;
+    -fx-border-radius: 9;
+    -fx-background-radius: 9;
+}
+
+.spinner .text-field {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 6 6 6 8;
+}
+
+.spinner .increment-arrow-button,
+.spinner .decrement-arrow-button {
+    -fx-background-color: #142238;
+    -fx-border-color: transparent;
+}
+
+.spinner .increment-arrow-button:hover,
+.spinner .decrement-arrow-button:hover {
+    -fx-background-color: #1d3350;
+}
+
+.spinner .increment-arrow,
+.spinner .decrement-arrow {
+    -fx-background-color: #8da2bf;
+}
+
+/* --------------------------------------------------------------- tablas */
+
+.tabla {
+    -fx-background-color: #0b1524;
+    -fx-background-radius: 10;
+    -fx-border-color: #1d2b44;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-padding: 1;
+    -fx-table-cell-border-color: transparent;
+}
+
+.tabla .column-header-background {
+    -fx-background-color: #0a1322;
+    -fx-background-radius: 9 9 0 0;
+}
+
+.tabla .column-header,
+.tabla .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent #1d2b44 transparent;
+    -fx-size: 34;
+}
+
+.tabla .column-header .label {
+    -fx-text-fill: #8da2bf;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+}
+
+.tabla .table-row-cell {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent #142138 transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-cell-size: 34;
+}
+
+.tabla .table-row-cell:odd {
+    -fx-background-color: #0c1728;
+}
+
+.tabla .table-row-cell:hover {
+    -fx-background-color: #10213a;
+}
+
+.tabla .table-row-cell:selected {
+    -fx-background-color: #14324c;
+}
+
+.tabla .table-cell {
+    -fx-text-fill: #dbe7f5;
+    -fx-padding: 4 8 4 8;
+    -fx-border-color: transparent;
+}
+
+.tabla .placeholder .label {
+    -fx-text-fill: #6b7f99;
+}
+
+.tabla .table-row-cell:selected .table-cell {
+    -fx-text-fill: #ffffff;
+}
+
+/* ----------------------------------------------------------- progreso */
+
+.progress-bar {
+    -fx-pref-height: 7;
+}
+
+.progress-bar > .track {
+    -fx-background-color: #16233a;
+    -fx-background-radius: 999;
+}
+
+.progress-bar > .bar {
+    -fx-background-color: linear-gradient(to right, #38d9f5, #34d399);
+    -fx-background-radius: 999;
+    -fx-padding: 3;
+}
+
+.barra-frecuencia > .bar {
+    -fx-background-color: linear-gradient(to right, #38d9f5, #a78bfa);
+}
+
+.barra-ahorro {
+    -fx-pref-height: 9;
+}
+
+.barra-ahorro > .bar {
+    -fx-background-color: linear-gradient(to right, #fbbf24, #34d399);
+}
+
+/* -------------------------------------------------------------- estados */
+
+.resultado {
+    -fx-background-color: #0b1524;
+    -fx-background-radius: 10;
+    -fx-border-color: #1b2940;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+}
+
+.estado-titulo {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #e6edf7;
+}
+
+.badge-ok {
+    -fx-background-color: #0e3a2c;
+    -fx-text-fill: #34d399;
+    -fx-background-radius: 6;
+    -fx-padding: 2 10 2 10;
+    -fx-font-family: "Consolas";
+    -fx-font-size: 11.5px;
+}
+
+.badge-1 {
+    -fx-background-color: #3b2c0f;
+    -fx-text-fill: #fbbf24;
+    -fx-background-radius: 6;
+    -fx-padding: 2 10 2 10;
+    -fx-font-family: "Consolas";
+    -fx-font-size: 11.5px;
+}
+
+.badge-n {
+    -fx-background-color: #241a44;
+    -fx-text-fill: #a78bfa;
+    -fx-background-radius: 6;
+    -fx-padding: 2 10 2 10;
+    -fx-font-family: "Consolas";
+    -fx-font-size: 11.5px;
+}
+
+.metric {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #38d9f5;
+}
+
+.metric-ambar {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #fbbf24;
+}
+
+.metric-verde {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #34d399;
+}
+
+/* ---------------------------------------------------------------- canvas */
+
+.vista-trie,
+.vista-huffman {
+    -fx-background-color: #081220;
+    -fx-background-radius: 10;
+    -fx-border-color: #17263d;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+}
+
+.tooltip-nodo {
+    -fx-background-color: #0d1a2b;
+    -fx-border-color: #2c4566;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-text-fill: #dbe7f5;
+    -fx-font-size: 11px;
+    -fx-padding: 6 10 6 10;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 10, 0, 0, 3);
+}
+
+.aviso-canvas {
+    -fx-background-color: rgba(251, 191, 36, 0.12);
+    -fx-text-fill: #fbbf24;
+    -fx-font-size: 10px;
+    -fx-padding: 3 8 3 8;
+    -fx-background-radius: 6;
+}
+
+.leyenda-fin {
+    -fx-fill: rgba(56, 217, 245, 0.22);
+    -fx-stroke: #38d9f5;
+    -fx-stroke-width: 1.5;
+}
+
+.leyenda-interno {
+    -fx-fill: #111d31;
+    -fx-stroke: #22314a;
+    -fx-stroke-width: 1.5;
+}
+
+.leyenda-ambar {
+    -fx-fill: transparent;
+    -fx-stroke: #fbbf24;
+    -fx-stroke-width: 1.5;
+}
+
+/* --------------------------------------------------------------- Big-O */
+
+.tabla-cabecera {
+    -fx-font-size: 10px;
+    -fx-text-fill: #8da2bf;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent transparent #22314a transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.tabla-op {
+    -fx-font-family: "Consolas";
+    -fx-text-fill: #cfe0f5;
+    -fx-font-size: 11px;
+}
+
+.tabla-costo {
+    -fx-font-family: "Consolas";
+    -fx-text-fill: #38d9f5;
+    -fx-font-size: 11px;
+}
+
+.tabla-nota {
+    -fx-text-fill: #8da2bf;
+    -fx-font-size: 10.5px;
+}
+
+.tabla-alterna {
+    -fx-background-color: rgba(255, 255, 255, 0.026);
+}
+
+.decision {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Consolas";
+}
+
+/* --------------------------------------------------------- barra inferior */
+
+.barra-inferior {
+    -fx-background-color: #081120;
+    -fx-border-color: #152238 transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 6 18 6 18;
+}
+
+.barra-inferior .label {
+    -fx-font-size: 10.5px;
+}
+
+/* ----------------------------------------------------------- scrollbars */
+
+.scroll-pane,
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.panel-scroll {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .track {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #2b4260;
+    -fx-background-radius: 6;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #3a587e;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+/* -------------------------------------------------------------- tooltip */
+
+.tooltip {
+    -fx-background-color: #0d1a2b;
+    -fx-text-fill: #dbe7f5;
+    -fx-border-color: #2c4566;
+    -fx-border-width: 1;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-font-size: 11px;
+}
