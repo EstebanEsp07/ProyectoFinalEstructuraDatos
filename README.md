@@ -6,8 +6,7 @@ y un compresor **Huffman**, unidos por un controlador que verifica palabras,
 autocompleta prefijos, sugiere correcciones por distancia de edición y comprime
 texto.
 
-El código de los TDAs y de los modelos reproduce el diseño propuesto en
-`respuestas_presentacion_tries_huffman (1).md`; la interfaz es nueva.
+El código de los TDAs y de los modelos reproduce el diseño propuesto por Esteban.
 
 ---
 
